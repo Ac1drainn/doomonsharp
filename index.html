@@ -2,9 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Define screen width and data size to match MFP capabilities (e.g., Wide-SVGA) -->
     <meta name="viewport" content="width=1024, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- ADD THIS LINE FOR SHARP OSA STANDARD REGISTRATION -->
+    <meta name="OsaUiConfig" content="width=1024, height=600, type=Standard">
+    
     <title>Sharp OSA Application Example</title>
+
     
     <style>
         body {
@@ -61,16 +65,20 @@
             }
         });
 
-        // Function to communicate with OSA Web Services if required
-        function triggerScanJob() {
-            // Example stub for custom OSA .NET or Web Service calls
-            console.log("Initiating workflow...");
-            if (window.external && window.external.InvokeService) {
-                window.external.InvokeService("ScanJobService");
-            } else {
-                alert("OSA hardware integration is simulated.");
-            }
+// Change your trigger function to verify the context cleanly
+function triggerScanJob() {
+    console.log("Initiating workflow...");
+    try {
+        if (typeof window.external !== 'undefined' && 'InvokeService' in window.external) {
+            window.external.InvokeService("ScanJobService");
+        } else {
+            alert("OSA hardware integration is simulated / Browser not in native mode.");
         }
+    } catch (e) {
+        alert("OSA Context Error: " + e.message);
+    }
+}
+
     </script>
 </head>
 <body>
