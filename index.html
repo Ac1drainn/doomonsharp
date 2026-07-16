@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Define screen width and data size to match MFP capabilities (e.g., Wide-SVGA) -->
+    <meta name="viewport" content="width=1024, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sharp OSA Application Example</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 80%;
+            max-width: 600px;
+        }
+        h1 { color: #333; }
+        p { color: #666; font-size: 18px; }
+        .btn-hardware {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 20px;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+        .btn-hardware:hover { background-color: #0056b3; }
+    </style>
+
+    <script type="text/javascript">
+        // Listen for hardware key presses on the Sharp MFP (e.g., Home, Clear, Start)
+        document.addEventListener('keydown', function(event) {
+            switch(event.key) {
+                case 'Home':
+                    alert('Home key pressed. Returning to MFP home screen.');
+                    break;
+                case 'Start':
+                    alert('Start button pressed. Initiating scan/print job.');
+                    break;
+                case 'Clear':
+                    // Handle clear key logic
+                    break;
+                default:
+                    console.log('Key pressed: ' + event.key);
+            }
+        });
+
+        // Function to communicate with OSA Web Services if required
+        function triggerScanJob() {
+            // Example stub for custom OSA .NET or Web Service calls
+            console.log("Initiating workflow...");
+            if (window.external && window.external.InvokeService) {
+                window.external.InvokeService("ScanJobService");
+            } else {
+                alert("OSA hardware integration is simulated.");
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome to Sharp OSA</h1>
+        <p>This is a custom web application designed for the Sharp HTML Browser.</p>
+        <button class="btn-hardware" onclick="triggerScanJob()">Start OSA Task</button>
+    </div>
+
+</body>
+</html>
