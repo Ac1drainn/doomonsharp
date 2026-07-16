@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OsaAppDescription xmlns="http://sharp.co.jp">
+    <!-- The unique registration details for your application -->
+    <AppId>DoomOnSharp.CustomUI</AppId>
+    <AppName>Doom On Sharp</AppName>
+    <Version>1.0.0</Version>
+    <Vendor>Ac1drainn</Vendor>
+    
+    <!-- Specifies how the app behaves on the MFP -->
+    <AppType>StandardApplication</AppType>
+    <UiType>HtmlBrowser</UiType>
+    
+    <!-- The exact target URL of your actual user interface code -->
+    <TargetUrl>https://raw.githubusercontent.com/Ac1drainn/doomonsharp/refs/heads/main/index.html</TargetUrl>
+    
+    <!-- Runtime and Display environment details -->
+    <ScreenResolution>
+        <!-- Standard Wide-SVGA configuration used by most modern Sharp MFPs -->
+        <Width>1024</Width>
+        <Height>600</Height>
+    </ScreenResolution>
+    
+    <Permissions>
+        <!-- Grants your HTML page access to monitor hard keys and basic system hooks -->
+        <Permission>DeviceOperation</Permission>
+    </Permissions>
+</OsaAppDescription>
